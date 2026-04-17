@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NADO LIBYA - نظام الجرد المطور</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <audio id="alertSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="animate-logo">NADO LIBYA</h1>
+            <p>نظام الجرد والرقابة المالية</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <header class="no-print">
+            <div class="header-top">
+                <h1 class="logo">NADO LIBYA 👕</h1>
+                <div class="template-selector">
+                    <label>اختر قالب التقرير:</label>
+                    <select id="templateSelect" onchange="changeTemplate()">
+                        <option value="tpl-formal">القالب الرسمي (كلاسيك)</option>
+                        <option value="tpl-modern">القالب الحديث (ملون)</option>
+                        <option value="tpl-minimal">القالب البسيط (عملي)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="inventory-info-header">
+                <input type="text" id="inventoryTitle" placeholder="عنوان التقرير" oninput="saveData()">
+                <select id="branchSelect" onchange="toggleCustomBranch(); saveData()">
+                    <option value="بنغازي">فرع بنغازي</option>
+                    <option value="جرابة">فرع جرابة</option>
+                    <option value="حي الأندلس">فرع حي الأندلس</option>
+                    <option value="custom">فرع آخر...</option>
+                </select>
+                <input type="text" id="customBranch" placeholder="اسم الفرع" style="display:none;" oninput="saveData()">
+            </div>
+        </header>
+
+        <section class="entry-section glass no-print">
+            <div class="input-group">
+                <div class="field">
+                    <label>كود القطعة</label>
+                    <input type="text" id="itemCode" placeholder="باركود">
+                </div>
+                <div class="field">
+                    <label>اسم القطعة</label>
+                    <input type="text" id="itemName" placeholder="الوصف">
+                </div>
+                <div class="field">
+                    <label>السعر (د.ل)</label>
+                    <input type="number" id="itemPrice" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>المنظومة</label>
+                    <input type="number" id="sysQty" placeholder="0">
+                </div>
+                <div class="field">
+                    <label>الفعلي</label>
+                    <input type="number" id="phyQty" placeholder="0">
+                </div>
+                <button onclick="addToInventory()" class="btn-add">إضافة</button>
+            </div>
+            <div class="options-group">
+                <label><input type="checkbox" id="autoClear" checked> تفريغ تلقائي</label>
+            </div>
+        </section>
+
+        <div class="actions no-print">
+            <button onclick="generatePDF()" class="btn-pdf">تصدير PDF 📥</button>
+            <button onclick="window.print()" class="btn-print">طباعة 🖨️</button>
+            <button onclick="clearAllData()" class="btn-danger">مسح الكل 🗑️</button>
+        </div>
+
+        <div id="reportArea" class="report-wrapper tpl-formal">
+            <div class="report-header-formal">
+                <div class="company-brand">NADO LIBYA</div>
+                <div class="report-title-box">
+                    <h2 id="displayTitle">تقرير جرد المخزون</h2>
+                    <p id="displayBranch">الفرع: بنغازي</p>
+                </div>
+                <div class="report-date" id="displayDate"></div>
+            </div>
+
+            <table class="official-table">
+                <thead>
+                    <tr>
+                        <th>الكود</th>
+                        <th>الوصف</th>
+                        <th>السعر</th>
+                        <th>المنظومة</th>
+                        <th>الفعلي</th>
+                        <th>الفرق</th>
+                        <th>العجز المالي</th>
+                        <th class="no-print"></th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryBody"></tbody>
+                <tfoot id="inventoryFoot"></tfoot>
+            </table>
+            
+            <div id="summaryCards" class="summary-cards">
+                </div>
+
+            <div class="report-footer">
+                <p>نظام نادو ليبيا - إجمالي العجز والكميات محسوب آلياً</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
